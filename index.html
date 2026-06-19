@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>클로브 소개</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 
@@ -158,15 +160,19 @@
 
   <section id="gallery" class="section gallery">
     <div class="section-inner">
-      <h2>갤러리</h2>
-      <div class="gallery-grid">
-        <img src="images/gallery1.png" alt="클로브 갤러리 이미지 1">
-        <img src="images/gallery2.png" alt="클로브 갤러리 이미지 2">
-        <img src="images/gallery3.png" alt="클로브 갤러리 이미지 3">
-        <img src="images/gallery4.png" alt="클로브 갤러리 이미지 4">
-        <img src="images/gallery5.png" alt="클로브 갤러리 이미지 5">
-        <img src="images/gallery6.png" alt="클로브 갤러리 이미지 6">
+      <h2>클로브 갤러리</h2>
+      <section class="gallery-board">
+      <div class="container">
+        <div class="filter-buttons">
+          <button type="button" class="active" data-filter="all">전체</button>
+          <button type="button" data-filter="art">아트</button>
+          <button type="button" data-filter="play">플레이</button>
+          <button type="button" data-filter="skill">스킬</button>
+        </div>
+
+        <div id="galleryList" class="gallery-list"></div>
       </div>
+    </section>
     </div>
   </section>
 
@@ -182,11 +188,21 @@
       </div>
     </div>
   </section>
-
+  <div id="modal" class="modal" aria-hidden="true">
+    <button type="button" id="modalClose" class="modal-close">×</button>
+    <div class="modal-content">
+      <img id="modalImage" src="" alt="">
+      <div class="modal-text">
+        <h3 id="modalTitle"></h3>
+        <p id="modalDesc"></p>
+      </div>
+    </div>
+  </div>
   <footer class="footer">
     <p>© 2026 클로브 소개 페이지. All Rights Reserved.</p>
     <a href="#home">맨 위로</a>
   </footer>
-
+  <script src="js/gallery-data.js"></script>
+  <script src="js/gallery.js"></script>
 </body>
 </html>
